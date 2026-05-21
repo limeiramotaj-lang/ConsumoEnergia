@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ConsumoEnergiaCondominio;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -10,11 +11,24 @@ using System.Windows.Forms;
 
 namespace ConsumoEnergia
 {
-    public partial class Form1 : Form
+    public partial class FormConsumo : Form
     {
-        public Form1()
+        private IList<Leitura> leituras =
+        new BindingList<Leitura>();
+        private BindingSource leituraSource =
+        new BindingSource();
+        public FormConsumo()
         {
             InitializeComponent();
+            leituraSource.DataSource = leituras;
+            dgvLeituras.DataSource = leituraSource;
         }
-    }
-}
+        private void BtnRegistrar_Click(object sender,
+        EventArgs e)
+        {
+            RegistraConsumo(txtCasa.Text,
+            Convert.ToDouble(txtConsumo.Text));
+        }
+        private void RegistraConsumo(string casa,
+        double consumo)
+        {
